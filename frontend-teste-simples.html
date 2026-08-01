@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪒 Barbearia Paulo - Teste Simples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .barbeiro-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .barbeiro-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .barbeiro-details h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .barbeiro-details p {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #2c3e50;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, 
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-primary {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .hint {
+            color: #6c757d;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .horario-slot {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 500;
+            color: #1565c0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .horario-slot:hover {
+            background: #2196f3;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .horario-slot.selected {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .agendamento-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .agendamento-info h4 {
+            color: #2c3e50;
+            margin: 0 0 5px 0;
+        }
+
+        .agendamento-info p {
+            color: #6c757d;
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-agendado {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmado {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .servicos-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .servico-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .servico-card:hover {
+            border-color: #667eea;
+        }
+
+        .servico-card h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .servico-card .preco {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .servico-card .duracao {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #c3e6cb;
+            margin-top: 15px;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🪒 Barbearia Paulo</h1>
+            <p>Sistema de Agendamentos Completo</p>
+            <div id="api-status">
+                <span class="status-badge status-offline">Verificando API...</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Fazer Agendamento -->
+            <div class="section">
+                <h2>🗓️ Fazer Agendamento</h2>
+                <form id="form-agendamento">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>👨‍💼 Escolha o Barbeiro:</label>
+                            <select id="select-barbeiro" required>
+                                <option value="">Carregando barbeiros...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>💼 Escolha o Serviço:</label>
+                            <select id="select-servico" required>
+                                <option value="">Primeiro escolha um barbeiro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>📅 Data:</label>
+                            <input type="date" id="input-data" required min="2026-07-30">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>⏰ Horário Disponível:</label>
+                            <div id="horarios-grid">
+                                <p class="hint">Escolha barbeiro e data primeiro</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>👤 Seu Nome:</label>
+                            <input type="text" id="input-nome" required placeholder="Digite seu nome completo">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>📱 Telefone:</label>
+                            <input type="tel" id="input-telefone" required placeholder="(11) 99999-9999">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn btn-primary" disabled>
+                                🗓️ Fazer Agendamento
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Informações do Barbeiro Selecionado -->
+            <div class="section" id="barbeiro-info-section" style="display: none;">
+                <h2>👨‍💼 Informações do Barbeiro</h2>
+                <div id="barbeiro-info">
+                </div>
+            </div>
+
+            <!-- Agendamentos do Dia -->
+            <div class="section" id="agendamentos-section" style="display: none;">
+                <h2>📋 Agendamentos de Hoje</h2>
+                <div id="agendamentos-lista">
+                    <div class="loading">Carregando agendamentos...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        
+        // Estado da aplicação
+        let barbeiros = [];
+        let servicos = [];
+        let barbeiroSelecionado = null;
+        let servicoSelecionado = null;
+        let horarioSelecionado = null;
+
+        // Função para verificar se a API está online
+        async function verificarAPI() {
+            console.log('🔍 Testando API...');
+            try {
+                const response = await fetch(`${API_BASE}/`);
+                console.log('📡 Response status:', response.status);
+                console.log('📡 Response headers:', [...response.headers.entries()]);
+                const data = await response.json();
+                console.log('📡 Response data:', data);
+                
+                if (data.status === 'ok') {
+                    document.getElementById('api-status').innerHTML = 
+                        '<span class="status-badge status-online">🟢 API Online</span>';
+                    return true;
+                }
+            } catch (error) {
+                console.error('❌ Erro detalhado:', error);
+                document.getElementById('api-status').innerHTML = 
+                    '<span class="status-badge status-offline">🔴 API Offline</span>';
+                console.error('API não disponível:', error);
+                return false;
+            }
+        }
+
+        // Função para carregar barbeiros
+        async function carregarBarbeiros() {
+            try {
+                const response = await fetch(`${API_BASE}/barbeiros/`);
+                barbeiros = await response.json();
+                
+                const selectBarbeiro = document.getElementById('select-barbeiro');
+                selectBarbeiro.innerHTML = '<option value="">Escolha um barbeiro</option>';
+                
+                barbeiros.forEach(barbeiro => {
+                    selectBarbeiro.innerHTML += `
+                        <option value="${barbeiro.id}">
+                            ${barbeiro.nome} (${barbeiro.total_avaliacoes || 0} avaliações - ${barbeiro.media_avaliacao || 'N/A'} ⭐)
+                        </option>
+                    `;
+                });
+            } catch (error) {
+                console.error('Erro ao carregar barbeiros:', error);
+            }
+        }
+
+        // Função para carregar serviços
+        async function carregarServicos() {
+            try {
+                const response = await fetch(`${API_BASE}/servicos/`);
+                servicos = await response.json();
+            } catch (error) {
+                console.error('Erro ao carregar serviços:', error);
+            }
+        }
+
+        // Função para atualizar seletor de serviços
+        function atualizarSelectServicos() {
+            const selectServico = document.getElementById('select-servico');
+            selectServico.innerHTML = '<option value="">Escolha um serviço</option>';
+            
+            servicos.forEach(servico => {
+                selectServico.innerHTML += `
+                    <option value="${servico.id}" data-preco="${servico.preco}" data-duracao="${servico.duracao_minutos}">
+                        ${servico.nome} - R$ ${servico.preco.toFixed(2)} (${servico.duracao_minutos}min)
+                    </option>
+                `;
+            });
+        }
+
+        // Função para mostrar informações do barbeiro selecionado
+        function mostrarInfoBarbeiro(barbeiro) {
+            const section = document.getElementById('barbeiro-info-section');
+            const infoDiv = document.getElementById('barbeiro-info');
+            
+            infoDiv.innerHTML = `
+                <div class="barbeiro-info">
+                    <div class="barbeiro-avatar">${barbeiro.nome.charAt(0)}</div>
+                    <div class="barbeiro-details">
+                        <h3>${barbeiro.nome}</h3>
+                        <p>${barbeiro.bio || 'Barbeiro profissional'}</p>
+                        <p><strong>Avaliações:</strong> ${barbeiro.total_avaliacoes || 0} | 
+                           <strong>Média:</strong> ${barbeiro.media_avaliacao || 'N/A'} ⭐</p>
+                    </div>
+                </div>
+            `;
+            
+            section.style.display = 'block';
+        }
+
+        // Função para carregar horários livres
+        async function carregarHorarios() {
+            const barbeiroId = barbeiroSelecionado;
+            const data = document.getElementById('input-data').value;
+            
+            if (!barbeiroId || !data) {
+                document.getElementById('horarios-grid').innerHTML = 
+                    '<p class="hint">Escolha barbeiro e data primeiro</p>';
+                return;
+            }
+
+            try {
+                document.getElementById('horarios-grid').innerHTML = 
+                    '<div class="loading">Carregando horários...</div>';
+
+                const response = await fetch(`${API_BASE}/barbeiros/${barbeiroId}/horarios-livres?data=${data}`);
+                const horarios = await response.json();
+                
+                let html = '';
+                if (horarios.length > 0) {
+                    html = '<div class="horarios-grid">';
+                    horarios.forEach(horario => {
+                        const hora = new Date(horario.hora_inicio).toLocaleTimeString('pt-BR', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        html += `<div class="horario-slot" onclick="selecionarHorario('${hora}', '${horario.hora_inicio}')">${hora}</div>`;
+                    });
+                    html += '</div>';
+                } else {
+                    html = '<p class="hint">Nenhum horário livre para esta data 😢</p>';
+                }
+                
+                document.getElementById('horarios-grid').innerHTML = html;
+            } catch (error) {
+                document.getElementById('horarios-grid').innerHTML = 
+                    '<div class="error">Erro ao carregar horários: ' + error.message + '</div>';
+            }
+        }
+
+        // Função para selecionar horário
+        function selecionarHorario(horaDisplay, horaCompleta) {
+            // Remover seleção anterior
+            document.querySelectorAll('.horario-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Marcar horário selecionado
+            event.target.classList.add('selected');
+            horarioSelecionado = horaCompleta;
+            
+            verificarFormCompleto();
+        }
+
+        // Função para verificar se o formulário está completo
+        function verificarFormCompleto() {
+            const botao = document.querySelector('#form-agendamento button[type="submit"]');
+            const completo = barbeiroSelecionado && 
+                           servicoSelecionado && 
+                           document.getElementById('input-data').value &&
+                           horarioSelecionado &&
+                           document.getElementById('input-nome').value.trim() &&
+                           document.getElementById('input-telefone').value.trim();
+            
+            botao.disabled = !completo;
+            botao.textContent = completo ? '🗓️ Fazer Agendamento' : '🗓️ Preencha todos os campos';
+        }
+
+        // Função para fazer o agendamento
+        async function fazerAgendamento(event) {
+            event.preventDefault();
+            
+            const dadosAgendamento = {
+                barbeiro_id: barbeiroSelecionado,
+                servico_id: servicoSelecionado,
+                data_hora: horarioSelecionado,
+                cliente_nome: document.getElementById('input-nome').value.trim(),
+                cliente_telefone: document.getElementById('input-telefone').value.trim()
+            };
+
+            try {
+                const botao = event.target.querySelector('button[type="submit"]');
+                botao.disabled = true;
+                botao.textContent = '⏳ Agendando...';
+
+                const response = await fetch(`${API_BASE}/agendamentos/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(dadosAgendamento)
+                });
+
+                if (response.ok) {
+                    const agendamento = await response.json();
+                    
+                    // Mostrar sucesso
+                    alert(`✅ Agendamento realizado com sucesso!\n\nID: ${agendamento.id}\nData: ${new Date(agendamento.data_hora).toLocaleString('pt-BR')}\nServiço: ${servicos.find(s => s.id === agendamento.servico_id)?.nome}\nTotal: R$ ${agendamento.preco_total.toFixed(2)}`);
+                    
+                    // Limpar formulário
+                    document.getElementById('form-agendamento').reset();
+                    barbeiroSelecionado = null;
+                    servicoSelecionado = null;
+                    horarioSelecionado = null;
+                    
+                    // Recarregar horários
+                    await carregarHorarios();
+                    await carregarAgendamentos();
+                    
+                } else {
+                    const erro = await response.json();
+                    alert(`❌ Erro ao agendar: ${erro.detail || 'Erro desconhecido'}`);
+                }
+            } catch (error) {
+                alert(`❌ Erro na conexão: ${error.message}`);
+            }
+            
+            verificarFormCompleto();
+        }
+
+        // Função para carregar agendamentos do barbeiro
+        async function carregarAgendamentos() {
+            if (!barbeiroSelecionado) {
+                document.getElementById('agendamentos-section').style.display = 'none';
+                return;
+            }
+
+            try {
+                const hoje = new Date().toISOString().split('T')[0];
+                const response = await fetch(`${API_BASE}/agendamentos/barbeiro/${barbeiroSelecionado}`);
+                const agendamentos = await response.json();
+                
+                // Filtrar apenas agendamentos de hoje
+                const agendamentosHoje = agendamentos.filter(ag => 
+                    ag.data_hora.startsWith(hoje)
+                );
+                
+                let html = '';
+                if (agendamentosHoje.length > 0) {
+                    agendamentosHoje.forEach(ag => {
+                        const hora = new Date(ag.data_hora).toLocaleTimeString('pt-BR', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        const servico = servicos.find(s => s.id === ag.servico_id);
+                        
+                        html += `
+                            <div class="agendamento-item">
+                                <div class="agendamento-info">
+                                    <h4>${ag.cliente_nome}</h4>
+                                    <p>📱 ${ag.cliente_telefone}</p>
+                                    <p>💼 ${servico?.nome} - R$ ${ag.preco_total.toFixed(2)}</p>
+                                    <p>⏰ ${hora}</p>
+                                </div>
+                                <span class="status-badge status-agendado">${ag.status}</span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    html = '<p class="hint">Nenhum agendamento para hoje</p>';
+                }
+                
+                document.getElementById('agendamentos-lista').innerHTML = html;
+                document.getElementById('agendamentos-section').style.display = 'block';
+                
+            } catch (error) {
+                console.error('Erro ao carregar agendamentos:', error);
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('select-barbeiro').addEventListener('change', async function(e) {
+            barbeiroSelecionado = e.target.value;
+            
+            if (barbeiroSelecionado) {
+                const barbeiro = barbeiros.find(b => b.id === barbeiroSelecionado);
+                mostrarInfoBarbeiro(barbeiro);
+                atualizarSelectServicos();
+                await carregarHorarios();
+                await carregarAgendamentos();
+            } else {
+                document.getElementById('barbeiro-info-section').style.display = 'none';
+                document.getElementById('agendamentos-section').style.display = 'none';
+                document.getElementById('select-servico').innerHTML = '<option value="">Primeiro escolha um barbeiro</option>';
+            }
+            
+            verificarFormCompleto();
+        });
+
+        document.getElementById('select-servico').addEventListener('change', function(e) {
+            servicoSelecionado = e.target.value;
+            verificarFormCompleto();
+        });
+
+        document.getElementById('input-data').addEventListener('change', function(e) {
+            carregarHorarios();
+            verificarFormCompleto();
+        });
+
+        ['input-nome', 'input-telefone'].forEach(id => {
+            document.getElementById(id).addEventListener('input', verificarFormCompleto);
+        });
+
+        document.getElementById('form-agendamento').addEventListener('submit', fazerAgendamento);
+
+        // Inicializar a aplicação
+        async function inicializar() {
+            console.log('🚀 Iniciando sistema de agendamentos...');
+            
+            // Definir data mínima como hoje
+            const hoje = new Date().toISOString().split('T')[0];
+            document.getElementById('input-data').setAttribute('min', hoje);
+            document.getElementById('input-data').value = hoje;
+            
+            const apiOnline = await verificarAPI();
+            
+            if (apiOnline) {
+                console.log('✅ API conectada!');
+                await carregarBarbeiros();
+                await carregarServicos();
+            } else {
+                console.log('❌ API não disponível');
+                document.querySelector('.content').innerHTML = `
+                    <div class="section">
+                        <div class="error">
+                            <h3>🚫 Backend não disponível</h3>
+                            <p>Certifique-se de que o backend está rodando em http://localhost:8000</p>
+                            <p><strong>Como iniciar:</strong></p>
+                            <ol>
+                                <li>Abra o terminal na pasta backend</li>
+                                <li>Execute: <code>venv\\Scripts\\activate</code></li>
+                                <li>Execute: <code>uvicorn main:app --reload</code></li>
+                                <li>Recarregue esta página</li>
+                            </ol>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', inicializar);
+    </script>
+</body>
+</html>
